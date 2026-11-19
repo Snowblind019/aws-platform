@@ -13,7 +13,6 @@ A multi-account AWS platform I'm building with Terraform and CloudFormation, one
 
 - **Project 1: [AWS foundation](docs/foundation/README.md).** The organization and its accounts, Identity Center access, a state backend with locking, SCPs, an organization CloudTrail trail, budgets and tagging, and GitHub OIDC trust. Its phase issues and bug issues are in the [Project 1 milestone](https://github.com/Snowblind019/aws-platform/milestone/1).
 
-Now building: [project 2, a multi-VPC network](docs/network/README.md), in CloudFormation. Progress is in the [Project 2 milestone](https://github.com/Snowblind019/aws-platform/milestone/2).
 
 The conventions every stack follows, and every choice made along the way, are in [docs/decisions.md](docs/decisions.md).
 
