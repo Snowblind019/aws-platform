@@ -2,12 +2,11 @@
 
 ![Cloud](https://img.shields.io/badge/Cloud-AWS-FF9900)
 ![IaC](https://img.shields.io/badge/IaC-Terraform-7B42BC)
-![IaC](https://img.shields.io/badge/IaC-CloudFormation-FF4F8B)
 ![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF)
 ![Method](https://img.shields.io/badge/Method-Build%2C%20destroy%2C%20rebuild-4479A1)
 
 
-A multi-account AWS platform I'm building with Terraform and CloudFormation, one project at a time.It starts with a foundation layer: an AWS Organization with a management account and a `lab` account, human access through IAM Identity Center, a shared S3 state backend, org-wide guardrails, and GitHub OIDC trust. Each project after that adds its own stack on top. Every stack has its own state file and can be applied and destroyed on its own, so a project gets built, documented, and torn down, and can be rebuilt from code when a later project needs it.
+A multi-account AWS platform I'm building with Terraform, one project at a time. It starts with a foundation layer: an AWS Organization with a management account and a `lab` account, human access through IAM Identity Center, a shared S3 state backend, org-wide guardrails, and GitHub OIDC trust. Each project after that adds its own stack on top. Every stack has its own state file and can be applied and destroyed on its own, so a project gets built, documented, and torn down, and can be rebuilt from code when a later project needs it.
 
 ## What's built
 
@@ -32,7 +31,7 @@ Each project gets a GitHub milestone with one issue per phase of the build. Anyt
 | [`foundation`](stacks/foundation/) | lab | Account defaults, the GitHub OIDC provider, and the read-only role the ephemeral check uses | Persistent | Applied |
 | [`modules/tags`](modules/tags/) | n/a | The four standard tags every stack passes into `default_tags` | n/a | In use |
 
-Persistent stacks stay up between projects. Ephemeral stacks, starting with project 2, get applied for a work session and destroyed after it. The [ephemeral check](.github/workflows/ephemeral-check.yml) runs every day and fails if anything tagged `Ephemeral=true`, or any NAT gateway or Elastic IP, is still running in `lab`.
+Persistent stacks stay up between projects. Ephemeral stacks get applied for a work session and destroyed after it. The [ephemeral check](.github/workflows/ephemeral-check.yml) runs every day and fails if anything tagged `Ephemeral=true`, or any NAT gateway or Elastic IP, is still running in `lab`.
 
 ## Dependencies point one way
 
